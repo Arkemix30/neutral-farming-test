@@ -3,21 +3,21 @@
 ## US-0.1 Initialize repository and project structure
 _As a developer, I want a clean Go project skeleton so that features can be implemented consistently._
 
-- [ ] Initialize Go module and repository
-  - [ ] Create go.mod and go.sum
-  - [ ] Set Go version to 1.21+
-- [ ] Create required folder structure
-  - [ ] cmd/server/main.go
-  - [ ] internal/controller
-  - [ ] internal/service
-  - [ ] internal/repository
-  - [ ] internal/model
-- [ ] Add core dependencies
-  - [ ] Gin
-  - [ ] GORM + PostgreSQL driver
-  - [ ] Validator / logging library
-- [ ] Add basic health endpoint
-- [ ] Add .env.example and config loader
+- [x] Initialize Go module and repository
+  - [x] Create go.mod and go.sum
+  - [x] Set Go version to 1.21+
+- [x] Create required folder structure
+  - [x] cmd/server/main.go
+  - [x] internal/controller
+  - [x] internal/service
+  - [x] internal/repository
+  - [x] internal/model
+- [x] Add core dependencies
+  - [x] Gin
+  - [x] GORM + PostgreSQL driver
+  - [x] Validator / logging library
+- [x] Add basic health endpoint
+- [x] Add .env.example and config loader
 
 ---
 
