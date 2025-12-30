@@ -1,0 +1,218 @@
+# Epic 0: Project Bootstrap & Scaffolding
+
+## US-0.1 Initialize repository and project structure
+_As a developer, I want a clean Go project skeleton so that features can be implemented consistently._
+
+- [ ] Initialize Go module and repository
+  - [ ] Create go.mod and go.sum
+  - [ ] Set Go version to 1.21+
+- [ ] Create required folder structure
+  - [ ] cmd/server/main.go
+  - [ ] internal/controller
+  - [ ] internal/service
+  - [ ] internal/repository
+  - [ ] internal/model
+- [ ] Add core dependencies
+  - [ ] Gin
+  - [ ] GORM + PostgreSQL driver
+  - [ ] Validator / logging library
+- [ ] Add basic health endpoint
+- [ ] Add .env.example and config loader
+
+---
+
+# Epic 1: Data Model, Migrations & Seeding
+
+## US-1.1 Create database schema using GORM
+_As a backend engineer, I want database models and migrations so that irrigation data can be persisted._
+
+- [ ] Implement Farm model
+- [ ] Implement IrrigationSector model
+- [ ] Implement IrrigationData model
+- [ ] Define relationships and foreign keys
+- [ ] Configure numeric precision for irrigation amounts
+- [ ] Run migrations on startup or via command
+
+## US-1.2 Add database indexes for performance
+_As a backend engineer, I want optimized indexes so analytics queries scale to millions of rows._
+
+- [ ] Identify query patterns (farm, sector, time-range)
+- [ ] Add index on farm_id
+- [ ] Add index on irrigation_sector_id
+- [ ] Add index on start_time
+- [ ] Add composite index (farm_id, start_time)
+- [ ] Validate indexes using EXPLAIN ANALYZE
+- [ ] Document optimization decisions
+
+## US-1.3 Implement data seeding for testing
+_As a developer, I want seed data spanning multiple years so year-over-year comparisons can be tested._
+
+- [ ] Create seed runner (script or command)
+- [ ] Seed at least 2 farms
+- [ ] Seed at least 3 irrigation sectors per farm
+- [ ] Generate 1000+ irrigation records
+- [ ] Ensure data spans at least 3 years
+- [ ] Include overlapping date ranges across years
+- [ ] Include edge cases (zero nominal, extreme efficiency)
+- [ ] Document how to run seeding
+
+---
+
+# Epic 2: Irrigation Analytics Endpoint
+
+## US-2.1 Implement request parsing and validation
+_As an API consumer, I want clear validation so I understand incorrect requests._
+
+- [ ] Parse farm_id from path
+- [ ] Parse start_date and end_date query params
+- [ ] Parse optional sector_id
+- [ ] Parse aggregation (daily, weekly, monthly)
+- [ ] Apply default aggregation (daily)
+- [ ] Validate date range (start <= end)
+- [ ] Return meaningful 400 errors for invalid input
+
+## US-2.2 Implement repository aggregation queries
+_As a backend engineer, I want efficient queries so analytics are fast and scalable._
+
+- [ ] Implement time-series aggregation query
+  - [ ] Group by date bucket using date_trunc
+  - [ ] Support daily, weekly, monthly aggregation
+- [ ] Implement total metrics aggregation query
+- [ ] Implement sector breakdown aggregation query
+- [ ] Ensure no N+1 queries
+- [ ] Limit total query count per request
+
+## US-2.3 Implement efficiency calculation logic
+_As a product stakeholder, I want accurate efficiency metrics._
+
+- [ ] Calculate per-event efficiency (real / nominal)
+- [ ] Handle nominal = 0 safely
+- [ ] Compute weighted average efficiency
+- [ ] Compute efficiency min and max
+- [ ] Exclude invalid data from efficiency calculations
+- [ ] Document calculation assumptions
+
+## US-2.4 Implement year-over-year comparisons
+_As an analyst, I want year-over-year metrics to identify trends._
+
+- [ ] Calculate same_period_-1 date range
+- [ ] Calculate same_period_-2 date range
+- [ ] Fetch metrics for previous periods
+- [ ] Handle missing historical data
+- [ ] Calculate volume change percent
+- [ ] Calculate events change percent
+- [ ] Calculate efficiency change percent
+- [ ] Handle division by zero safely
+
+## US-2.5 Build analytics API response
+_As an API consumer, I want a consistent response format._
+
+- [ ] Build metrics response object
+- [ ] Build time_series response array
+- [ ] Build sector_breakdown response array
+- [ ] Format dates and timestamps correctly
+- [ ] Return 200 response with full payload
+
+---
+
+# Epic 3: Monitoring & Observability
+
+## US-3.1 Add structured logging
+_As an operator, I want logs with context for debugging._
+
+- [ ] Log request start and end
+- [ ] Log request parameters
+- [ ] Log execution duration
+- [ ] Log result counts
+- [ ] Log errors with context
+
+## US-3.2 Add basic metrics
+_As an operator, I want metrics for visibility._
+
+- [ ] Track request count
+- [ ] Track latency
+- [ ] Track error rate
+- [ ] Expose metrics endpoint or periodic logging
+
+## US-3.3 Implement graceful error handling
+_As a client, I want consistent error responses._
+
+- [ ] Centralize error handling middleware
+- [ ] Define error response schema
+- [ ] Map validation errors to 400
+- [ ] Map not found errors to 404
+- [ ] Map unexpected errors to 500
+
+---
+
+# Epic 4: Testing
+
+## US-4.1 Unit test analytics logic
+_As a developer, I want unit tests to prevent regressions._
+
+- [ ] Test efficiency calculations
+- [ ] Test zero nominal handling
+- [ ] Test percent change calculations
+- [ ] Test missing historical data cases
+- [ ] Test leap year date shifts
+
+## US-4.2 Integration test analytics endpoint
+_As a reviewer, I want proof the endpoint works end-to-end._
+
+- [ ] Setup test database
+- [ ] Seed minimal test data
+- [ ] Call analytics endpoint
+- [ ] Assert 200 response
+- [ ] Assert response structure
+
+---
+
+# Epic 5: Reverse Proxy & TLS
+
+## US-5.1 Configure reverse proxy for TLS termination
+_As a developer, I want HTTPS via a reverse proxy._
+
+- [ ] Create nginx configuration
+- [ ] Configure TLS listener (8443 or 443)
+- [ ] Proxy requests to app over HTTP
+- [ ] Forward required headers
+- [ ] Support self-signed certificates for dev
+
+## US-5.2 Docker-compose local setup
+_As a reviewer, I want one-command local setup._
+
+- [ ] Add PostgreSQL service
+- [ ] Add application service
+- [ ] Add nginx reverse proxy service
+- [ ] Mount TLS certificates
+- [ ] Configure environment variables
+- [ ] Verify HTTPS access works
+
+---
+
+# Epic 6: Documentation & Delivery
+
+## US-6.1 API documentation
+_As an API consumer, I want clear documentation._
+
+- [ ] Add OpenAPI / Swagger definitions
+- [ ] Document query parameters
+- [ ] Document response schema
+- [ ] Document error responses
+
+## US-6.2 README updates
+_As a reviewer, I want clear setup instructions._
+
+- [ ] Add local setup instructions
+- [ ] Add TLS certificate generation steps
+- [ ] Add database and index documentation
+- [ ] Add example curl commands
+
+## US-6.3 Final summary
+_As a reviewer, I want a concise overview._
+
+- [ ] Summarize implemented features
+- [ ] Document design decisions
+- [ ] Document trade-offs and limitations
+- [ ] List potential future improvements
+
