@@ -1,0 +1,65 @@
+.PHONY: build run test clean seed docker-build docker-run docker-seed
+
+# Go parameters
+GOCMD=go
+GOBUILD=$(GOCMD) build
+GOCLEAN=$(GOCMD) clean
+GOTEST=$(GOCMD) test
+GOGET=$(GOCMD) get
+GOMOD=$(GOCMD) mod
+
+# Main binary
+BINARY_NAME=irrigation-service
+BINARY_UNIX=$(BINARY_NAME)_unix
+BINARY_DIR=bin
+
+# Build the project
+build:
+	mkdir -p $(BINARY_DIR)
+	$(GOBUILD) -o $(BINARY_DIR)/$(BINARY_NAME) -v ./cmd/server
+
+# Run the application
+run:
+	$(GOCMD) run ./cmd/server
+
+# Run tests
+test:
+	$(GOTEST) -v ./...
+
+# Clean build files
+clean:
+	$(GOCLEAN)
+	rm -rf $(BINARY_DIR)
+
+# Run database seeding
+seed:
+	docker-compose run --rm seed
+
+# Build Docker image
+docker-build:
+	docker-compose build
+
+# Run Docker containers
+docker-run:
+	docker-compose up
+
+# Run seeding via Docker
+docker-seed:
+	docker-compose run --rm seed
+
+# Run tests in Docker
+docker-test:
+	docker-compose run --rm app go test ./...
+
+# View logs
+logs:
+	docker-compose logs -f
+
+# Stop containers
+stop:
+	docker-compose down
+
+# Clean up everything
+destroy:
+	docker-compose down -v
+	docker system prune -f

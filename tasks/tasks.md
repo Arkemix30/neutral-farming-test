@@ -26,12 +26,12 @@ _As a developer, I want a clean Go project skeleton so that features can be impl
 ## US-1.1 Create database schema using GORM
 _As a backend engineer, I want database models and migrations so that irrigation data can be persisted._
 
-- [ ] Implement Farm model
-- [ ] Implement IrrigationSector model
-- [ ] Implement IrrigationData model
-- [ ] Define relationships and foreign keys
-- [ ] Configure numeric precision for irrigation amounts
-- [ ] Run migrations on startup or via command
+- [x] Implement Farm model
+- [x] Implement IrrigationSector model
+- [x] Implement IrrigationData model
+- [x] Define relationships and foreign keys
+- [x] Configure numeric precision for irrigation amounts
+- [x] Run migrations on startup or via command
 
 ## US-1.2 Add database indexes for performance
 _As a backend engineer, I want optimized indexes so analytics queries scale to millions of rows._
@@ -47,14 +47,14 @@ _As a backend engineer, I want optimized indexes so analytics queries scale to m
 ## US-1.3 Implement data seeding for testing
 _As a developer, I want seed data spanning multiple years so year-over-year comparisons can be tested._
 
-- [ ] Create seed runner (script or command)
-- [ ] Seed at least 2 farms
-- [ ] Seed at least 3 irrigation sectors per farm
-- [ ] Generate 1000+ irrigation records
-- [ ] Ensure data spans at least 3 years
-- [ ] Include overlapping date ranges across years
-- [ ] Include edge cases (zero nominal, extreme efficiency)
-- [ ] Document how to run seeding
+- [x] Create seed runner (script or command)
+- [x] Seed at least 2 farms
+- [x] Seed at least 3 irrigation sectors per farm
+- [x] Generate 1000+ irrigation records
+- [x] Ensure data spans at least 3 years
+- [x] Include overlapping date ranges across years
+- [x] Include edge cases (zero nominal, extreme efficiency)
+- [x] Document how to run seeding
 
 ---
 

@@ -13,6 +13,12 @@ func main() {
 	// Load configuration
 	cfg := config.Load()
 
+	// Initialize database
+	_, err := config.InitDB(cfg.DatabaseURL)
+	if err != nil {
+		logrus.Fatalf("Failed to initialize database: %v", err)
+	}
+
 	// Initialize Gin router
 	r := gin.Default()
 

@@ -6,10 +6,12 @@ RUN go mod download
 
 COPY . .
 RUN go build -o main ./cmd/server
+RUN go build -o seed ./cmd/seed
 
 FROM alpine:latest
 RUN apk --no-cache add ca-certificates
 WORKDIR /root/
 COPY --from=builder /app/main .
+COPY --from=builder /app/seed .
 
 CMD ["./main"]
