@@ -7,8 +7,9 @@ services:
       - "9876:9876"
     depends_on:
       - migrate
-    env_file:
-      - .env
+    environment:
+      - DATABASE_URL=postgres://postgres:peterpan@db/neutrallocal?sslmode=disable
+      - PORT=9876
 
   db:
     image: postgres:15-alpine
@@ -34,10 +35,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    depends_on:
-      - migrate
-    env_file:
-      - .env
+    # depends_on:
+    #   - migrate
+    environment:
+      - DATABASE_URL=postgres://postgres:peterpan@db/neutrallocal?sslmode=disable
+      - SEED_RECORDS_COUNT=1500
+      - SEED_START_YEAR=2021
+      - SEED_END_YEAR=2023
     command: ["./seed"]
 
 volumes:

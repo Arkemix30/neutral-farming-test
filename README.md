@@ -76,14 +76,22 @@ The API will be available at `http://localhost:9876`
 curl http://localhost:9876/health
 ```
 
-### Irrigation Analytics (when implemented)
+### Irrigation Analytics
 ```bash
-# Get daily analytics for farm 1
-curl "http://localhost:9876/v1/farms/1/irrigation/analytics?start_date=2023-01-01&end_date=2023-01-31&aggregation=daily"
+# Get default analytics (last month of available data)
+curl "http://localhost:9876/v1/farms/1/irrigation/analytics"
 
-# Get monthly analytics for specific sector
-curl "http://localhost:9876/v1/farms/1/irrigation/analytics?sector_id=2&aggregation=monthly"
+# Get daily analytics for specific date range
+curl "http://localhost:9876/v1/farms/1/irrigation/analytics?start_date=2023-01-01T00:00:00Z&end_date=2023-01-31T23:59:59Z&aggregation=daily"
+
+# Get weekly analytics for specific sector
+curl "http://localhost:9876/v1/farms/1/irrigation/analytics?sector_id=2&aggregation=weekly"
+
+# Get monthly analytics
+curl "http://localhost:9876/v1/farms/1/irrigation/analytics?aggregation=monthly"
 ```
+
+**Default Behavior:** When no dates are specified, returns the last month of available data in the database.
 
 ## Development
 

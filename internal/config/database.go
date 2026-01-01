@@ -3,10 +3,10 @@ package config
 import (
 	"log"
 
+	// "github.com/Arkemix30/neutral-farming-test/internal/model"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
-	// "github.com/Arkemix30/neutral-farming-test/internal/model"
 )
 
 // InitDB initializes and returns a GORM database connection
