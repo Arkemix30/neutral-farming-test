@@ -30,6 +30,11 @@ go.work.sum
 # Build output directory
 bin/
 
+# SSL Certificates (keep development certs if needed)
+certs/server.key
+certs/server.csr
+# certs/server.crt  # Uncomment to keep dev cert in repo
+
 # Editor/IDE
 # .idea/
 # .vscode/

@@ -172,21 +172,21 @@ _As a reviewer, I want proof the endpoint works end-to-end._
 ## US-5.1 Configure reverse proxy for TLS termination
 _As a developer, I want HTTPS via a reverse proxy._
 
-- [ ] Create nginx configuration
-- [ ] Configure TLS listener (8443 or 443)
-- [ ] Proxy requests to app over HTTP
-- [ ] Forward required headers
-- [ ] Support self-signed certificates for dev
+- [x] Create nginx configuration
+- [x] Configure TLS listener (8443 or 443)
+- [x] Proxy requests to app over HTTP
+- [x] Forward required headers
+- [x] Support self-signed certificates for dev
 
 ## US-5.2 Docker-compose local setup
 _As a reviewer, I want one-command local setup._
 
-- [ ] Add PostgreSQL service
-- [ ] Add application service
-- [ ] Add nginx reverse proxy service
-- [ ] Mount TLS certificates
-- [ ] Configure environment variables
-- [ ] Verify HTTPS access works
+- [x] Add PostgreSQL service
+- [x] Add application service
+- [x] Add nginx reverse proxy service
+- [x] Mount TLS certificates
+- [x] Configure environment variables
+- [x] Verify HTTPS access works
 
 ---
 

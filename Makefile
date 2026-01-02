@@ -39,6 +39,30 @@ cover-report: test-cover
 docker-test-cover:
 	docker-compose run --rm app go test ./internal/... -coverprofile=coverage.out
 
+# Generate SSL certificates for HTTPS
+certs:
+	./scripts/generate-certs.sh
+
+# Start all services with HTTPS
+https-up: certs
+	docker-compose up -d
+
+# Start services in foreground with HTTPS
+https-dev: certs
+	docker-compose up
+
+# View nginx logs
+nginx-logs:
+	docker-compose logs -f nginx
+
+# Test HTTPS connection
+test-https:
+	curl -k https://localhost:8443/health
+
+# Stop HTTPS services
+https-down:
+	docker-compose down
+
 # Clean build files
 clean:
 	$(GOCLEAN)
