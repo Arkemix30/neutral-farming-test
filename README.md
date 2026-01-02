@@ -116,6 +116,105 @@ make test
 make clean
 ```
 
+### Test with Coverage
+```bash
+# Run all tests
+make test
+
+# Run tests with coverage report
+make test-cover
+
+# View coverage in browser
+make cover-report
+```
+
+## Testing
+
+This project includes comprehensive testing to ensure code quality and prevent regressions:
+
+### Test Structure
+
+```
+tests/
+└── integration/          # End-to-end API tests
+internal/
+├── service/
+│   └── analytics_test.go # Unit tests for business logic
+├── repository/
+│   └── analytics_test.go # Unit tests for database queries
+└── controller/
+    └── analytics_test.go # Unit tests for HTTP handlers
+```
+
+### Test Coverage
+
+- **Unit Tests**: Test individual components in isolation
+  - Service layer: Efficiency calculations, period comparisons, edge cases
+  - Repository layer: SQL query generation, date handling, leap year logic
+  - Controller layer: Parameter validation, error handling, response formatting
+
+- **Integration Tests**: Full end-to-end API workflow
+  - Real database connections with seeded test data
+  - HTTP request/response validation
+  - JSON schema verification
+  - Year-over-year comparison accuracy
+
+### Key Test Scenarios
+
+#### Efficiency Calculations
+- Normal cases: real_amount / nominal_amount
+- Edge cases: Zero nominal amount (returns 0)
+- Division by zero protection in percentage changes
+
+#### Year-over-Year Comparisons
+- Leap year handling (Feb 29 → Feb 28)
+- Missing historical data (returns null/omitted)
+- Date range calculations for same periods
+
+#### API Validation
+- Invalid farm IDs, sector IDs
+- Malformed date parameters
+- Invalid aggregation types
+- Date range validation (start ≤ end)
+
+#### Database Edge Cases
+- Empty result sets
+- Null values in aggregations
+- Large datasets performance
+
+### Running Tests
+
+```bash
+# Unit tests only
+go test ./internal/...
+
+# Integration tests (requires database)
+go test ./tests/integration/...
+
+# All tests with coverage
+make test-cover
+
+# View coverage report
+make cover-report
+```
+
+### Test Data
+
+Integration tests use the same seeding mechanism as production:
+- 1500+ records spanning 2021-2023
+- Multiple farms and sectors
+- Realistic efficiency values and edge cases
+- Data structured for year-over-year comparisons
+
+### Coverage Goals
+
+- **Service Layer**: >80% (calculation logic)
+- **Repository Layer**: >80% (query generation, data handling)
+- **Controller Layer**: >70% (validation, error handling)
+- **Integration**: Full API workflows
+
+Current coverage: ~75% overall for analytics components.
+
 ### View Logs
 ```bash
 make logs

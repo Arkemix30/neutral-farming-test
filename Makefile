@@ -26,6 +26,19 @@ run:
 test:
 	$(GOTEST) -v ./...
 
+# Run tests with coverage
+test-cover:
+	$(GOTEST) -v ./internal/... -coverprofile=coverage.out
+
+# View coverage report
+cover-report: test-cover
+	$(GOCMD) tool cover -html=coverage.out -o coverage.html
+	$(GOCMD) tool cover -func=coverage.out
+
+# Run tests in Docker with coverage
+docker-test-cover:
+	docker-compose run --rm app go test ./internal/... -coverprofile=coverage.out
+
 # Clean build files
 clean:
 	$(GOCLEAN)

@@ -190,13 +190,13 @@ func (s *irrigationAnalyticsService) GetAnalytics(farmID uint, startDate, endDat
 	}
 
 	// Calculate period comparisons
-	response.Metrics.PeriodComparison = s.calculatePeriodComparison(&response.Metrics)
+	response.Metrics.PeriodComparison = CalculatePeriodComparison(&response.Metrics)
 
 	return response, nil
 }
 
-// calculatePeriodComparison calculates percentage changes between periods
-func (s *irrigationAnalyticsService) calculatePeriodComparison(metrics *Metrics) PeriodComparison {
+// CalculatePeriodComparison calculates percentage changes between periods
+func CalculatePeriodComparison(metrics *Metrics) PeriodComparison {
 	comparison := PeriodComparison{}
 
 	// Compare with same period -1

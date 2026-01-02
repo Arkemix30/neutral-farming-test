@@ -150,20 +150,20 @@ _As a client, I want consistent error responses._
 ## US-4.1 Unit test analytics logic
 _As a developer, I want unit tests to prevent regressions._
 
-- [ ] Test efficiency calculations
-- [ ] Test zero nominal handling
-- [ ] Test percent change calculations
-- [ ] Test missing historical data cases
-- [ ] Test leap year date shifts
+- [x] Test efficiency calculations
+- [x] Test zero nominal handling
+- [x] Test percent change calculations
+- [x] Test missing historical data cases
+- [x] Test leap year date shifts
 
 ## US-4.2 Integration test analytics endpoint
 _As a reviewer, I want proof the endpoint works end-to-end._
 
-- [ ] Setup test database
-- [ ] Seed minimal test data
-- [ ] Call analytics endpoint
-- [ ] Assert 200 response
-- [ ] Assert response structure
+- [x] Setup test database
+- [x] Seed minimal test data
+- [x] Call analytics endpoint
+- [x] Assert 200 response
+- [x] Assert response structure
 
 ---
 
