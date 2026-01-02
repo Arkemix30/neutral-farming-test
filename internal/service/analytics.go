@@ -10,6 +10,7 @@ import (
 type IrrigationAnalyticsService interface {
 	GetAnalytics(farmID uint, startDate, endDate time.Time, sectorID *uint, aggregation string) (*AnalyticsResponse, error)
 	GetLatestDataDate() (*time.Time, error)
+	FarmExists(farmID uint) (bool, error)
 }
 
 // AnalyticsResponse represents the complete analytics response
@@ -90,6 +91,11 @@ func (s *irrigationAnalyticsService) GetLatestDataDate() (*time.Time, error) {
 	var latestDate time.Time
 	err := s.repo.GetLatestDataDate(&latestDate)
 	return &latestDate, err
+}
+
+// FarmExists checks if a farm with the given ID exists
+func (s *irrigationAnalyticsService) FarmExists(farmID uint) (bool, error) {
+	return s.repo.FarmExists(farmID)
 }
 
 // GetAnalytics retrieves complete analytics for the specified parameters

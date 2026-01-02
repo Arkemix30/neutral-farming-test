@@ -63,55 +63,55 @@ _As a developer, I want seed data spanning multiple years so year-over-year comp
 ## US-2.1 Implement request parsing and validation
 _As an API consumer, I want clear validation so I understand incorrect requests._
 
-- [ ] Parse farm_id from path
-- [ ] Parse start_date and end_date query params
-- [ ] Parse optional sector_id
-- [ ] Parse aggregation (daily, weekly, monthly)
-- [ ] Apply default aggregation (daily)
-- [ ] Validate date range (start <= end)
-- [ ] Return meaningful 400 errors for invalid input
+- [x] Parse farm_id from path
+- [x] Parse start_date and end_date query params
+- [x] Parse optional sector_id
+- [x] Parse aggregation (daily, weekly, monthly)
+- [x] Apply default aggregation (daily)
+- [x] Validate date range (start <= end)
+- [x] Return meaningful 400 errors for invalid input
 
 ## US-2.2 Implement repository aggregation queries
 _As a backend engineer, I want efficient queries so analytics are fast and scalable._
 
-- [ ] Implement time-series aggregation query
-  - [ ] Group by date bucket using date_trunc
-  - [ ] Support daily, weekly, monthly aggregation
-- [ ] Implement total metrics aggregation query
-- [ ] Implement sector breakdown aggregation query
-- [ ] Ensure no N+1 queries
-- [ ] Limit total query count per request
+- [x] Implement time-series aggregation query
+  - [x] Group by date bucket using date_trunc
+  - [x] Support daily, weekly, monthly aggregation
+- [x] Implement total metrics aggregation query
+- [x] Implement sector breakdown aggregation query
+- [x] Ensure no N+1 queries
+- [x] Limit total query count per request
 
 ## US-2.3 Implement efficiency calculation logic
 _As a product stakeholder, I want accurate efficiency metrics._
 
-- [ ] Calculate per-event efficiency (real / nominal)
-- [ ] Handle nominal = 0 safely
-- [ ] Compute weighted average efficiency
-- [ ] Compute efficiency min and max
-- [ ] Exclude invalid data from efficiency calculations
-- [ ] Document calculation assumptions
+- [x] Calculate per-event efficiency (real / nominal)
+- [x] Handle nominal = 0 safely
+- [x] Compute weighted average efficiency
+- [x] Compute efficiency min and max
+- [x] Exclude invalid data from efficiency calculations
+- [x] Document calculation assumptions
 
 ## US-2.4 Implement year-over-year comparisons
 _As an analyst, I want year-over-year metrics to identify trends._
 
-- [ ] Calculate same_period_-1 date range
-- [ ] Calculate same_period_-2 date range
-- [ ] Fetch metrics for previous periods
-- [ ] Handle missing historical data
-- [ ] Calculate volume change percent
-- [ ] Calculate events change percent
-- [ ] Calculate efficiency change percent
-- [ ] Handle division by zero safely
+- [x] Calculate same_period_-1 date range
+- [x] Calculate same_period_-2 date range
+- [x] Fetch metrics for previous periods
+- [x] Handle missing historical data
+- [x] Calculate volume change percent
+- [x] Calculate events change percent
+- [x] Calculate efficiency change percent
+- [x] Handle division by zero safely
 
 ## US-2.5 Build analytics API response
 _As an API consumer, I want a consistent response format._
 
-- [ ] Build metrics response object
-- [ ] Build time_series response array
-- [ ] Build sector_breakdown response array
-- [ ] Format dates and timestamps correctly
-- [ ] Return 200 response with full payload
+- [x] Build metrics response object
+- [x] Build time_series response array
+- [x] Build sector_breakdown response array
+- [x] Format dates and timestamps correctly
+- [x] Return 200 response with full payload
 
 ---
 

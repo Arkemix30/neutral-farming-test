@@ -84,6 +84,25 @@ func (a *AnalyticsController) GetIrrigationAnalytics(c *gin.Context) {
 		return
 	}
 
+	// Check if farm exists
+	exists, err := a.service.FarmExists(uint(farmID))
+	if err != nil {
+		logrus.WithError(err).WithField("farm_id", farmID).Error("Database error checking farm existence")
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error":   "Internal server error",
+			"message": "Failed to verify farm existence",
+		})
+		return
+	}
+	if !exists {
+		logrus.WithField("farm_id", farmID).Warn("Farm not found")
+		c.JSON(http.StatusNotFound, gin.H{
+			"error":   "Farm not found",
+			"message": "The specified farm does not exist",
+		})
+		return
+	}
+
 	// Parse query parameters
 	req, err := a.parseAndValidateQueryParams(c)
 	if err != nil {

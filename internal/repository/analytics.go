@@ -15,6 +15,7 @@ type IrrigationAnalyticsRepository interface {
 	GetSectorBreakdown(farmID uint, startDate, endDate time.Time) ([]SectorBreakdown, error)
 	GetYearOverYearData(farmID uint, currentStart, currentEnd time.Time, sectorID *uint) (*YearOverYearData, error)
 	GetLatestDataDate(latestDate *time.Time) error
+	FarmExists(farmID uint) (bool, error)
 }
 
 // TimeSeriesAggregation represents aggregated time series data
@@ -195,6 +196,16 @@ func (r *irrigationAnalyticsRepository) GetLatestDataDate(latestDate *time.Time)
 	return r.db.Model(&model.IrrigationData{}).
 		Select("MAX(start_time) as latest_date").
 		Scan(latestDate).Error
+}
+
+// FarmExists checks if a farm with the given ID exists
+func (r *irrigationAnalyticsRepository) FarmExists(farmID uint) (bool, error) {
+	var count int64
+	err := r.db.Model(&model.Farm{}).Where("id = ?", farmID).Count(&count).Error
+	if err != nil {
+		return false, err
+	}
+	return count > 0, nil
 }
 
 // getDateTruncFunction returns the appropriate date_trunc function call
