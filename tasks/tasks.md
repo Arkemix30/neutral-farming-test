@@ -193,28 +193,28 @@ _As a reviewer, I want one-command local setup._
 # Epic 6: Documentation & Delivery
 
 ## US-6.1 API documentation
-_As an API consumer, I want clear documentation._
+_As a API consumer, I want clear documentation._
 
-- [ ] Add OpenAPI / Swagger definitions
-- [ ] Document query parameters
-- [ ] Document response schema
-- [ ] Document error responses
+- [x] Add OpenAPI / Swagger definitions
+- [x] Document query parameters
+- [x] Document response schema
+- [x] Document error responses
 
 ## US-6.2 README updates
 _As a reviewer, I want clear setup instructions._
 
-- [ ] Add local setup instructions
-- [ ] Add TLS certificate generation steps
-- [ ] Add database and index documentation
-- [ ] Add example curl commands
+- [x] Add local setup instructions
+- [x] Add TLS certificate generation steps
+- [x] Add database and index documentation
+- [x] Add example curl commands
 
 ## US-6.3 Final summary
 _As a reviewer, I want a concise overview._
 
-- [ ] Summarize implemented features
-- [ ] Document design decisions
-- [ ] Document trade-offs and limitations
-- [ ] List potential future improvements
+- [x] Summarize implemented features
+- [x] Document design decisions
+- [x] Document trade-offs and limitations
+- [x] List potential future improvements
 
 ---
 

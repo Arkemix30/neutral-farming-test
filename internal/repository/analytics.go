@@ -74,7 +74,7 @@ func (r *irrigationAnalyticsRepository) GetTimeSeriesAggregations(farmID uint, s
 	}
 
 	err := query.Group(getTimeSeriesGroupBy(aggregation)).
-		Order("date_bucket").
+		Order("date").
 		Scan(&results).Error
 
 	return results, err
@@ -178,7 +178,7 @@ func (r *irrigationAnalyticsRepository) GetYearOverYearData(farmID uint, current
 func getTimeSeriesSelect(aggregation string) string {
 	dateTrunc := getDateTruncFunction(aggregation)
 	return `
-		` + dateTrunc + ` as date_bucket,
+		` + dateTrunc + ` as date,
 		COALESCE(SUM(real_amount), 0) as nominal_amount,
 		COALESCE(SUM(real_amount), 0) as real_amount,
 		COALESCE(AVG(CASE WHEN nominal_amount > 0 THEN real_amount / nominal_amount ELSE NULL END), 0) as efficiency,

@@ -63,6 +63,19 @@ test-https:
 https-down:
 	docker-compose down
 
+# View API documentation (Swagger UI over HTTPS)
+docs:
+	@echo "API Documentation: https://localhost:8443/docs/"
+	@echo "Raw OpenAPI Spec: https://localhost:8443/api/openapi.yaml"
+
+# Start all services including documentation
+all-up: certs
+	docker-compose up -d
+
+# Stop all services
+all-down:
+	docker-compose down
+
 # Clean build files
 clean:
 	$(GOCLEAN)

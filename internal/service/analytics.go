@@ -29,15 +29,23 @@ type Period struct {
 	End   time.Time `json:"end"`
 }
 
+// HistoricalMetrics represents raw metrics for historical periods (without comparisons)
+type HistoricalMetrics struct {
+	TotalVolume       float64         `json:"total_irrigation_volume_mm"`
+	TotalEvents       int             `json:"total_irrigation_events"`
+	AverageEfficiency float64         `json:"average_efficiency"`
+	EfficiencyRange   EfficiencyRange `json:"efficiency_range"`
+}
+
 // Metrics represents aggregated metrics
 type Metrics struct {
-	TotalVolume       float64          `json:"total_irrigation_volume_mm"`
-	TotalEvents       int              `json:"total_irrigation_events"`
-	AverageEfficiency float64          `json:"average_efficiency"`
-	EfficiencyRange   EfficiencyRange  `json:"efficiency_range"`
-	SamePeriodMinus1  *Metrics         `json:"same_period_-1,omitempty"`
-	SamePeriodMinus2  *Metrics         `json:"same_period_-2,omitempty"`
-	PeriodComparison  PeriodComparison `json:"period_comparison"`
+	TotalVolume       float64            `json:"total_irrigation_volume_mm"`
+	TotalEvents       int                `json:"total_irrigation_events"`
+	AverageEfficiency float64            `json:"average_efficiency"`
+	EfficiencyRange   EfficiencyRange    `json:"efficiency_range"`
+	SamePeriodMinus1  *HistoricalMetrics `json:"same_period_-1,omitempty"`
+	SamePeriodMinus2  *HistoricalMetrics `json:"same_period_-2,omitempty"`
+	PeriodComparison  PeriodComparison   `json:"period_comparison"`
 }
 
 // EfficiencyRange represents min/max efficiency values
@@ -166,7 +174,7 @@ func (s *irrigationAnalyticsService) GetAnalytics(farmID uint, startDate, endDat
 
 	// Convert year-over-year data
 	if yoyData.SamePeriodMinus1 != nil {
-		response.Metrics.SamePeriodMinus1 = &Metrics{
+		response.Metrics.SamePeriodMinus1 = &HistoricalMetrics{
 			TotalVolume:       yoyData.SamePeriodMinus1.TotalVolume,
 			TotalEvents:       yoyData.SamePeriodMinus1.TotalEvents,
 			AverageEfficiency: yoyData.SamePeriodMinus1.AverageEfficiency,
@@ -178,7 +186,7 @@ func (s *irrigationAnalyticsService) GetAnalytics(farmID uint, startDate, endDat
 	}
 
 	if yoyData.SamePeriodMinus2 != nil {
-		response.Metrics.SamePeriodMinus2 = &Metrics{
+		response.Metrics.SamePeriodMinus2 = &HistoricalMetrics{
 			TotalVolume:       yoyData.SamePeriodMinus2.TotalVolume,
 			TotalEvents:       yoyData.SamePeriodMinus2.TotalEvents,
 			AverageEfficiency: yoyData.SamePeriodMinus2.AverageEfficiency,

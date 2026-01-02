@@ -82,12 +82,12 @@ func (suite *AnalyticsServiceTestSuite) TestCalculatePeriodComparison() {
 				TotalVolume:       120,
 				TotalEvents:       12,
 				AverageEfficiency: 0.9,
-				SamePeriodMinus1: &Metrics{
+				SamePeriodMinus1: &HistoricalMetrics{
 					TotalVolume:       100,
 					TotalEvents:       10,
 					AverageEfficiency: 0.8,
 				},
-				SamePeriodMinus2: &Metrics{
+				SamePeriodMinus2: &HistoricalMetrics{
 					TotalVolume:       110,
 					TotalEvents:       11,
 					AverageEfficiency: 0.85,
@@ -112,7 +112,7 @@ func (suite *AnalyticsServiceTestSuite) TestCalculatePeriodComparison() {
 				TotalVolume:       120,
 				TotalEvents:       12,
 				AverageEfficiency: 0.9,
-				SamePeriodMinus1: &Metrics{
+				SamePeriodMinus1: &HistoricalMetrics{
 					TotalVolume:       100,
 					TotalEvents:       10,
 					AverageEfficiency: 0.8,
@@ -160,7 +160,7 @@ func (suite *AnalyticsServiceTestSuite) TestCalculatePeriodComparison() {
 				TotalVolume:       120,
 				TotalEvents:       12,
 				AverageEfficiency: 0.9,
-				SamePeriodMinus1: &Metrics{
+				SamePeriodMinus1: &HistoricalMetrics{
 					TotalVolume:       0,
 					TotalEvents:       0,
 					AverageEfficiency: 0,

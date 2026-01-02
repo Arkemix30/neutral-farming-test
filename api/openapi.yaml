@@ -1,0 +1,508 @@
+openapi: 3.0.3
+info:
+  title: Irrigation Analytics Service API
+  description: REST API for irrigation analytics with year-over-year comparisons
+  version: 1.0.0
+  contact:
+    name: Irrigation Analytics Team
+    email: support@irrigation-analytics.com
+
+servers:
+  - url: https://localhost:8443
+    description: Local development server with HTTPS
+  - url: http://localhost:9876
+    description: Local development server without reverse proxy (deprecated)
+
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Check if the service is running and healthy
+      operationId: getHealth
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "healthy"
+                    enum: [healthy]
+
+  /metrics:
+    get:
+      summary: Get service metrics
+      description: Retrieve current request metrics and performance statistics
+      operationId: getMetrics
+      responses:
+        '200':
+          description: Metrics retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_requests:
+                    type: integer
+                    description: Total number of requests processed
+                    example: 1250
+                  average_response_time:
+                    type: number
+                    description: Average response time in milliseconds
+                    example: 45.67
+                  error_rate:
+                    type: number
+                    description: Error rate as a percentage
+                    example: 2.1
+                  uptime_seconds:
+                    type: integer
+                    description: Service uptime in seconds
+                    example: 3600
+
+  /v1/farms/{farm_id}/irrigation/analytics:
+    get:
+      summary: Get irrigation analytics for a farm
+      description: |
+        Retrieve comprehensive irrigation analytics for a specific farm, including time-series data,
+        efficiency metrics, and year-over-year comparisons. Supports filtering by date range,
+        sector, and aggregation level.
+      operationId: getIrrigationAnalytics
+      parameters:
+        - name: farm_id
+          in: path
+          required: true
+          description: The unique identifier of the farm
+          schema:
+            type: integer
+            minimum: 1
+          example: 1
+
+        - name: start_date
+          in: query
+          required: false
+          description: |
+            Start date for the analytics period in RFC3339 format (UTC).
+            If not provided, defaults to one month before the latest available data.
+          schema:
+            type: string
+            format: date-time
+          example: "2023-01-01T00:00:00Z"
+
+        - name: end_date
+          in: query
+          required: false
+          description: |
+            End date for the analytics period in RFC3339 format (UTC).
+            If not provided, defaults to the latest available data date.
+          schema:
+            type: string
+            format: date-time
+          example: "2023-01-31T23:59:59Z"
+
+        - name: sector_id
+          in: query
+          required: false
+          description: |
+            Filter analytics to a specific irrigation sector within the farm.
+            If not provided, returns data for all sectors in the farm.
+          schema:
+            type: integer
+            minimum: 1
+          example: 2
+
+        - name: aggregation
+          in: query
+          required: false
+          description: |
+            Time aggregation level for the time series data.
+            Defaults to 'daily' if not specified.
+          schema:
+            type: string
+            enum: [daily, weekly, monthly]
+            default: daily
+          example: weekly
+
+      responses:
+        '200':
+          description: Analytics data retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AnalyticsResponse'
+              example:
+                farm_id: 1
+                period:
+                  start: "2023-01-01T00:00:00Z"
+                  end: "2023-01-31T23:59:59Z"
+                aggregation: "daily"
+                metrics:
+                  total_irrigation_volume_mm: 1250.5
+                  total_irrigation_events: 45
+                  average_efficiency: 0.82
+                  efficiency_range:
+                    min: 0.65
+                    max: 0.95
+                  same_period_-1:
+                    total_irrigation_volume_mm: 1180.3
+                    total_irrigation_events: 42
+                    average_efficiency: 0.79
+                    efficiency_range:
+                      min: 0.62
+                      max: 0.92
+                  same_period_-2:
+                    total_irrigation_volume_mm: 1320.7
+                    total_irrigation_events: 48
+                    average_efficiency: 0.85
+                    efficiency_range:
+                      min: 0.68
+                      max: 0.98
+                  period_comparison:
+                    vs_same_period_-1:
+                      volume_change_percent: 6.0
+                      events_change_percent: 7.1
+                      efficiency_change_percent: 3.8
+                    vs_same_period_-2:
+                      volume_change_percent: -5.3
+                      events_change_percent: -6.3
+                      efficiency_change_percent: -3.5
+                time_series:
+                  - date: "2023-01-01T00:00:00Z"
+                    nominal_amount_mm: 25.5
+                    real_amount_mm: 21.2
+                    efficiency: 0.831
+                    event_count: 2
+                  - date: "2023-01-02T00:00:00Z"
+                    nominal_amount_mm: 28.3
+                    real_amount_mm: 23.8
+                    efficiency: 0.841
+                    event_count: 3
+                sector_breakdown:
+                  - sector_id: 1
+                    sector_name: "North Field"
+                    total_volume_mm: 450.2
+                    average_efficiency: 0.83
+                  - sector_id: 2
+                    sector_name: "South Field"
+                    total_volume_mm: 380.1
+                    average_efficiency: 0.79
+
+        '400':
+          description: Bad request - invalid parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              examples:
+                invalid_farm_id:
+                  summary: Invalid farm ID
+                  value:
+                    code: "VALIDATION_ERROR"
+                    message: "farm_id must be a positive integer"
+                    details:
+                      farm_id: "abc"
+                    request_id: "req-12345"
+                invalid_date:
+                  summary: Invalid date format
+                  value:
+                    code: "VALIDATION_ERROR"
+                    message: "start_date must be in RFC3339 format (e.g., 2024-01-01T00:00:00Z)"
+                    details:
+                      start_date: "2024-01-01"
+                    request_id: "req-12345"
+                date_range_error:
+                  summary: Invalid date range
+                  value:
+                    code: "VALIDATION_ERROR"
+                    message: "start_date must be before or equal to end_date"
+                    details:
+                      start_date: "2024-01-31T00:00:00Z"
+                      end_date: "2024-01-01T00:00:00Z"
+                    request_id: "req-12345"
+
+        '404':
+          description: Farm not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: "NOT_FOUND"
+                message: "Farm not found"
+                details:
+                  farm_id: 999
+                request_id: "req-12345"
+
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: "INTERNAL_ERROR"
+                message: "Failed to retrieve analytics data"
+                details: {}
+                request_id: "req-12345"
+
+components:
+  schemas:
+    AnalyticsResponse:
+      type: object
+      required:
+        - farm_id
+        - period
+        - aggregation
+        - metrics
+        - time_series
+      properties:
+        farm_id:
+          type: integer
+          description: The farm identifier
+          example: 1
+        period:
+          $ref: '#/components/schemas/DateRange'
+        aggregation:
+          type: string
+          enum: [daily, weekly, monthly]
+          description: The aggregation level used for time series data
+          example: "daily"
+        metrics:
+          $ref: '#/components/schemas/Metrics'
+        time_series:
+          type: array
+          items:
+            $ref: '#/components/schemas/TimeSeriesPoint'
+          description: Time series data points
+        sector_breakdown:
+          type: array
+          items:
+            $ref: '#/components/schemas/SectorBreakdown'
+          description: Breakdown by irrigation sector (only included when no sector filter is applied)
+
+    DateRange:
+      type: object
+      required:
+        - start
+        - end
+      properties:
+        start:
+          type: string
+          format: date-time
+          description: Start date in RFC3339 format (UTC)
+          example: "2023-01-01T00:00:00Z"
+        end:
+          type: string
+          format: date-time
+          description: End date in RFC3339 format (UTC)
+          example: "2023-01-31T23:59:59Z"
+
+    Metrics:
+      type: object
+      required:
+        - total_irrigation_volume_mm
+        - total_irrigation_events
+        - average_efficiency
+        - efficiency_range
+        - period_comparison
+      properties:
+        total_irrigation_volume_mm:
+          type: number
+          format: float
+          description: Total irrigation volume in millimeters
+          example: 1250.5
+        total_irrigation_events:
+          type: integer
+          description: Total number of irrigation events
+          example: 45
+        average_efficiency:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Average irrigation efficiency (real/nominal ratio)
+          example: 0.82
+        efficiency_range:
+          $ref: '#/components/schemas/EfficiencyRange'
+        same_period_-1:
+          $ref: '#/components/schemas/HistoricalMetrics'
+        same_period_-2:
+          $ref: '#/components/schemas/HistoricalMetrics'
+        period_comparison:
+          $ref: '#/components/schemas/PeriodComparison'
+
+    EfficiencyRange:
+      type: object
+      required:
+        - min
+        - max
+      properties:
+        min:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Minimum efficiency value
+          example: 0.65
+        max:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Maximum efficiency value
+          example: 0.95
+
+    HistoricalMetrics:
+      type: object
+      description: Metrics for the same period in previous years
+      required:
+        - total_irrigation_volume_mm
+        - total_irrigation_events
+        - average_efficiency
+        - efficiency_range
+      properties:
+        total_irrigation_volume_mm:
+          type: number
+          format: float
+          description: Total irrigation volume for historical period
+          example: 1180.3
+        total_irrigation_events:
+          type: integer
+          description: Total events for historical period
+          example: 42
+        average_efficiency:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Average efficiency for historical period
+          example: 0.79
+        efficiency_range:
+          $ref: '#/components/schemas/EfficiencyRange'
+
+    PeriodComparison:
+      type: object
+      required:
+        - vs_same_period_-1
+        - vs_same_period_-2
+      properties:
+        vs_same_period_-1:
+          $ref: '#/components/schemas/ComparisonMetrics'
+        vs_same_period_-2:
+          $ref: '#/components/schemas/ComparisonMetrics'
+
+    ComparisonMetrics:
+      type: object
+      required:
+        - volume_change_percent
+        - events_change_percent
+        - efficiency_change_percent
+      properties:
+        volume_change_percent:
+          type: number
+          format: float
+          description: Percentage change in irrigation volume
+          example: 6.0
+        events_change_percent:
+          type: number
+          format: float
+          description: Percentage change in number of events
+          example: 7.1
+        efficiency_change_percent:
+          type: number
+          format: float
+          description: Percentage change in efficiency
+          example: 3.8
+
+    TimeSeriesPoint:
+      type: object
+      required:
+        - date
+        - nominal_amount_mm
+        - real_amount_mm
+        - efficiency
+        - event_count
+      properties:
+        date:
+          type: string
+          format: date-time
+          description: Date for this data point (UTC)
+          example: "2023-01-01T00:00:00Z"
+        nominal_amount_mm:
+          type: number
+          format: float
+          description: Planned/nominal irrigation amount in millimeters
+          example: 25.5
+        real_amount_mm:
+          type: number
+          format: float
+          description: Actual irrigation amount in millimeters
+          example: 21.2
+        efficiency:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Irrigation efficiency (real/nominal ratio)
+          example: 0.831
+        event_count:
+          type: integer
+          description: Number of irrigation events on this date
+          example: 2
+
+    SectorBreakdown:
+      type: object
+      required:
+        - sector_id
+        - sector_name
+        - total_volume_mm
+        - average_efficiency
+      properties:
+        sector_id:
+          type: integer
+          description: Unique identifier for the irrigation sector
+          example: 1
+        sector_name:
+          type: string
+          description: Human-readable name for the sector
+          example: "North Field"
+        total_volume_mm:
+          type: number
+          format: float
+          description: Total irrigation volume for this sector
+          example: 450.2
+        average_efficiency:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 1
+          description: Average efficiency for this sector
+          example: 0.83
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: Error code identifier
+          enum: [VALIDATION_ERROR, NOT_FOUND, INTERNAL_ERROR, BAD_REQUEST]
+          example: "VALIDATION_ERROR"
+        message:
+          type: string
+          description: Human-readable error message
+          example: "farm_id must be a positive integer"
+        details:
+          type: object
+          description: Additional error details/context
+          example:
+            farm_id: "abc"
+            start_date: "invalid-date"
+        request_id:
+          type: string
+          description: Unique request identifier for debugging
+          example: "req-12345"
