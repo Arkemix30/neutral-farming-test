@@ -76,6 +76,12 @@ The API will be available at `http://localhost:9876`
 curl http://localhost:9876/health
 ```
 
+### Metrics
+```bash
+# Get current request metrics
+curl http://localhost:9876/metrics
+```
+
 ### Irrigation Analytics
 ```bash
 # Get default analytics (last month of available data)
@@ -122,6 +128,31 @@ make docker-run
 
 # In another terminal, seed data
 make seed
+```
+
+## Project Structure
+
+```
+.
+├── cmd/
+│   ├── seed/          # Database seeding tool
+│   └── server/        # Main application
+├── internal/
+│   ├── config/        # Configuration and database setup
+│   ├── controller/    # HTTP handlers (separated by domain)
+│   │   ├── analytics.go  # Irrigation analytics endpoints
+│   │   ├── health.go     # Health check endpoints
+│   │   └── metrics.go    # Metrics endpoints
+│   ├── middleware/    # Gin middleware for logging, metrics, errors
+│   ├── model/         # GORM models and error types
+│   ├── repository/    # Data access layer
+│   └── service/       # Business logic
+├── migrations/        # Database migrations
+├── bin/               # Build outputs (gitignored)
+├── docker-compose.yml # Local development setup
+├── Dockerfile         # Container definition
+├── Makefile           # Development commands
+└── README.md          # This file
 ```
 
 ## Configuration
